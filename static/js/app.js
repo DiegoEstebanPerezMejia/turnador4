@@ -134,7 +134,7 @@ async function salir() {
 function pintarBarra() {
   const b = $("#barra-usuario");
   b.textContent = "";
-  b.append(document.createTextNode(`👤 ${usuario.nombre} (${usuario.usuario}) `));
+  b.append(document.createTextNode(`${usuario.nombre} (${usuario.usuario}) `));
   const ins = el("span", "insignia", usuario.es_admin ? "Administrador" : "Usuario");
   ins.dataset.color = usuario.es_admin ? "morado" : "azulgris";
   b.append(ins);
@@ -196,7 +196,7 @@ function render() {
   const actual = e.actual;
   $("#turno-actual").textContent = actual ? actual.codigo : "—";
   $("#empleado-atencion").textContent =
-    actual && actual.empleado ? `👤 Atiende: ${actual.empleado}` : "—";
+    actual && actual.empleado ? `Atiende: ${actual.empleado}` : "—";
   $("#contador-atencion").textContent = `Total en atención: ${e.atencion.length} turnos`;
 
   if (actual && ultimoActualId !== undefined && ultimoActualId !== actual.id) destello();
@@ -204,13 +204,13 @@ function render() {
 
   const bEmp = $("#btn-toggle-empleado");
   const obligatorio = e.ajustes.empleado_obligatorio;
-  bEmp.textContent = obligatorio ? "🔒 Empleado: OBLIGATORIO" : "🔓 Empleado: OPCIONAL";
-  bEmp.className = "btn " + (obligatorio ? "rojo" : "verde");
+  bEmp.textContent = obligatorio ? "Empleado: OBLIGATORIO" : "Empleado: OPCIONAL";
+  bEmp.className = "btn " + (obligatorio ? "azul" : "gris");
 
   const bCot = $("#btn-toggle-cotizacion");
   const cot = e.ajustes.cotizacion_activa;
-  bCot.textContent = cot ? "📝 Cotización: ON" : "📝 Cotización: OFF";
-  bCot.className = "btn " + (cot ? "cian" : "gris");
+  bCot.textContent = cot ? "Cotización: ON" : "Cotización: OFF";
+  bCot.className = "btn " + (cot ? "azul" : "gris");
 
   actualizarEtiquetaEmpleado();
 
@@ -237,14 +237,14 @@ async function revisarMensajes() {
   mensajesMostrados.add(m.id);
   try {
     await dialogo({
-      titulo: "📢 Mensaje del administrador",
+      titulo: "Mensaje del administrador",
       color: "naranja",
       bloqueante: true,
       contenido: [
         el("p", "dlg-msg mensaje-texto", m.texto),
         el("p", "sub", `${m.autor} · ${m.creado}`),
       ],
-      botones: [{ texto: "✅ Entendido", clase: "naranja", valor: true }],
+      botones: [{ texto: "Entendido", clase: "naranja", valor: true }],
     });
     if (usuario) await api(`/api/mensajes/${m.id}/leido`, { method: "POST", body: {} });
   } catch (_) {
@@ -391,7 +391,7 @@ function formulario({ titulo, color = "morado", descripcion, info, campos, acept
     try {
       msg = validar ? await validar(valores) : null;
     } catch (e) {
-      msg = "❌ " + e.message;
+      msg = "" + e.message;
     } finally {
       validando = false;
     }
@@ -494,7 +494,7 @@ async function ejecutar(fn) {
     await fn();
   } catch (e) {
     if (e.status !== 401) {          // 401: ya se mostró la pantalla de login
-      await aviso("⚠️ Aviso", e.message, "naranja");
+      await aviso("Aviso", e.message, "naranja");
       refrescar();
     }
   } finally {
@@ -508,28 +508,28 @@ async function ejecutar(fn) {
    cada turnero, distintas de la contraseña de acceso. */
 async function configurarClavesSesion() {
   const v = await formulario({
-    titulo: "🔐 Configura las claves de tu turnero",
+    titulo: "Configura las claves de tu turnero",
     color: "naranja",
     descripcion:
       "Las acciones delicadas (cambiar modos, reiniciar, cerrar jornada) piden la clave del administrador de la sesión o de un sub-administrador.\n\nCrea ahora ambas claves. Deben ser distintas de tu contraseña de acceso.",
     campos: [
       { name: "password_acceso", label: "Tu contraseña de acceso (para confirmar que eres tú):", tipo: "password", autocomplete: "current-password" },
-      { name: "admin_usuario", label: "👑 Usuario del administrador de la sesión:", placeholder: "Ej: admin", maxlength: 40 },
+      { name: "admin_usuario", label: "Usuario del administrador de la sesión:", placeholder: "Ej: admin", maxlength: 40 },
       { name: "admin_password", label: "Contraseña del administrador (mín. 6 caracteres):", tipo: "password", autocomplete: "new-password" },
-      { name: "sub_usuario", label: "🔧 Usuario del sub-administrador:", placeholder: "Ej: sub_admin", maxlength: 40 },
+      { name: "sub_usuario", label: "Usuario del sub-administrador:", placeholder: "Ej: sub_admin", maxlength: 40 },
       { name: "sub_password", label: "Contraseña del sub-administrador:", tipo: "password", autocomplete: "new-password" },
     ],
-    aceptar: "💾 Guardar claves",
+    aceptar: "Guardar claves",
     validar: async (val) => {
       try {
         await api("/api/sesion/claves/configurar", { method: "POST", body: val });
         return null;
       } catch (e) {
-        return "❌ " + e.message;
+        return "" + e.message;
       }
     },
   });
-  if (v) await aviso("Claves guardadas", "✅ Las claves de administrador y sub-administrador de tu turnero quedaron configuradas.", "verde");
+  if (v) await aviso("Claves guardadas", "Las claves de administrador y sub-administrador de tu turnero quedaron configuradas.", "verde");
   return !!v;
 }
 
@@ -542,14 +542,14 @@ async function pedirCredenciales(motivo, permitirSub) {
 
   let creds = null;
   const v = await formulario({
-    titulo: "🔐 Acceso al Sistema",
+    titulo: "Acceso al Sistema",
     color: "morado",
     descripcion: permitirSub
       ? "Ingresa las credenciales del administrador o del sub-administrador de la sesión:"
       : "Esta acción solo la puede autorizar el administrador de la sesión:",
     campos: [
-      { name: "usuario", label: "👤 Usuario:", placeholder: "Usuario (admin / sub_admin de la sesión)", autocomplete: "off" },
-      { name: "password", label: "🔑 Contraseña:", tipo: "password", placeholder: "Contraseña", autocomplete: "off", limpiarEnError: true },
+      { name: "usuario", label: "Usuario:", placeholder: "Usuario (admin / sub_admin de la sesión)", autocomplete: "off" },
+      { name: "password", label: "Contraseña:", tipo: "password", placeholder: "Contraseña", autocomplete: "off", limpiarEnError: true },
     ],
     aceptar: "Ingresar",
     validar: async (val) => {
@@ -561,7 +561,7 @@ async function pedirCredenciales(motivo, permitirSub) {
         creds = { usuario: val.usuario, password: val.password, rol: r.rol };
         return null;
       } catch (e) {
-        return "❌ " + e.message;
+        return "" + e.message;
       }
     },
   });
@@ -574,15 +574,15 @@ function cambiarClaveSesion() {
     if (!c) return;
 
     const v = await formulario({
-      titulo: "🔑 Cambiar Clave de la sesión",
+      titulo: "Cambiar Clave de la sesión",
       color: "naranja",
       campos: [
-        { name: "rol", label: "Cuenta:", tipo: "select", opciones: [["admin", "👑 Administrador"], ["sub_admin", "🔧 Sub-Administrador"]] },
+        { name: "rol", label: "Cuenta:", tipo: "select", opciones: [["admin", "Administrador"], ["sub_admin", "Sub-Administrador"]] },
         { name: "actual", label: "Contraseña actual:", tipo: "password", autocomplete: "off" },
         { name: "nueva", label: "Nueva contraseña (mín. 6 caracteres):", tipo: "password", autocomplete: "new-password" },
         { name: "confirmar", label: "Confirmar nueva contraseña:", tipo: "password", autocomplete: "new-password" },
       ],
-      aceptar: "💾 Guardar",
+      aceptar: "Guardar",
       validar: async (val) => {
         try {
           await api("/api/sesion/claves/cambiar", {
@@ -591,11 +591,11 @@ function cambiarClaveSesion() {
           });
           return null;
         } catch (e) {
-          return "❌ " + e.message;
+          return "" + e.message;
         }
       },
     });
-    if (v) await aviso("Contraseña actualizada", "✅ La contraseña se ha cambiado correctamente.", "verde");
+    if (v) await aviso("Contraseña actualizada", "La contraseña se ha cambiado correctamente.", "verde");
   });
 }
 
@@ -609,7 +609,7 @@ function nuevoTurno() {
 }
 
 async function solicitarCotizacion(turno, manual) {
-  const titulo = manual ? "📝 Registrar Cotización (Alt+C)" : "📝 Registro de Cotización";
+  const titulo = manual ? "Registrar Cotización (Alt+C)" : "Registro de Cotización";
   const v = await formulario({
     titulo,
     color: "cian",
@@ -618,23 +618,23 @@ async function solicitarCotizacion(turno, manual) {
     campos: [
       { name: "cotizacion", placeholder: "Últimos 6 números (ej: 123456)", maxlength: 6, inputmode: "numeric", grande: true },
     ],
-    aceptar: "✅ Registrar",
+    aceptar: "Registrar",
     cancelar: "Omitir",
     validar: async (val) => {
       const c = val.cotizacion.trim();
-      if (!c) return "❌ Debes ingresar los últimos 6 dígitos";
-      if (!/^[0-9]{6}$/.test(c)) return "❌ Deben ser exactamente 6 dígitos numéricos";
+      if (!c) return "Debes ingresar los últimos 6 dígitos";
+      if (!/^[0-9]{6}$/.test(c)) return "Deben ser exactamente 6 dígitos numéricos";
       try {
         const r = await api(`/api/turnos/${turno.id}/cotizacion`, { method: "POST", body: { cotizacion: c } });
         aplicar(r.estado);
         return null;
       } catch (e) {
-        return "❌ " + e.message;
+        return "" + e.message;
       }
     },
   });
   if (v && manual) {
-    await aviso("✅ Cotización registrada", `Se registró la cotización ${v.cotizacion.trim()}\npara el turno ${turno.codigo}.`, "cian");
+    await aviso("Cotización registrada", `Se registró la cotización ${v.cotizacion.trim()}\npara el turno ${turno.codigo}.`, "cian");
   }
 }
 
@@ -648,14 +648,14 @@ function siguiente() {
     let empleado = null;
     if (estado.ajustes.empleado_obligatorio && !estado.siguiente_empleado_pendiente) {
       const v = await formulario({
-        titulo: "👤 Empleado que Atiende",
+        titulo: "Empleado que Atiende",
         color: "verde",
         descripcion: "Este empleado atenderá el siguiente turno:",
         campos: [
           { name: "empleado", placeholder: "Ej: VEN 02, T 001...", maxlength: 60, grande: true, valor: $("#input-empleado").value.trim() },
         ],
-        aceptar: "✅ Llamar Turno",
-        validar: (val) => (val.empleado.trim() ? null : "❌ Debes ingresar el número de empleado"),
+        aceptar: "Llamar Turno",
+        validar: (val) => (val.empleado.trim() ? null : "Debes ingresar el número de empleado"),
       });
       if (!v) return;
       empleado = v.empleado.trim();
@@ -680,7 +680,7 @@ function devolverTurno() {
       return;
     }
     const ok = await confirmar({
-      titulo: "⚠️ Confirmar devolución",
+      titulo: "Confirmar devolución",
       mensaje: `¿Estás seguro de devolver el turno ${estado.actual.codigo} a la cola de espera?\n\nEl turno volverá al inicio de la lista de espera.`,
     });
     if (!ok) return;
@@ -698,7 +698,7 @@ function cotizacionManual() {
     const t = estado.actual;
     if (t.cotizacion) {
       await aviso(
-        "✅ Cotización ya registrada",
+        "Cotización ya registrada",
         `El turno ${t.codigo} ya tiene una cotización registrada:\n\nCotización: ${t.cotizacion}\nEmpleado: ${t.empleado || "(sin empleado)"}\n\nNo se puede registrar una nueva cotización para este turno.`,
         "cian"
       );
@@ -714,7 +714,7 @@ function limpiar(tipo) {
     const base = `/api/limpiar/${tipo}`;
     const prev = await api(base, { method: "POST", body: { validar: true } });
     const ok = await confirmar({
-      titulo: "⚠️ Confirmar limpieza",
+      titulo: "Confirmar limpieza",
       mensaje: espera
         ? `Se eliminarán los ${prev.total} turno(s) en espera.\n\n¿Deseas continuar?`
         : `Se eliminarán los ${prev.total} turno(s) en atención.\n\nLos tiempos de atención se registrarán hasta este momento.\n\n¿Deseas continuar?`,
@@ -724,7 +724,7 @@ function limpiar(tipo) {
     aplicar(r.estado);
     await aviso(
       "Limpieza completada",
-      `✅ Se han eliminado ${r.total} turno(s) ${espera ? "de la cola de espera" : "de atención"}.`,
+      `Se han eliminado ${r.total} turno(s) ${espera ? "de la cola de espera" : "de atención"}.`,
       "verde"
     );
   });
@@ -744,8 +744,8 @@ function alternarEmpleado() {
       msg += `Se han eliminado ${r.pendientes_borrados} empleado(s) en memoria que estaban asociados a turnos devueltos.\n\nLos próximos turnos que se atiendan solicitarán un nuevo número de empleado (según el modo actual).\n\n`;
     }
     msg += r.estado.ajustes.empleado_obligatorio
-      ? "🔒 Modo OBLIGATORIO activado.\nSe pedirá número de empleado cada vez que llames un turno."
-      : "🔓 Modo OPCIONAL activado.\nNo se pedirá número de empleado al llamar turnos.";
+      ? "Modo OBLIGATORIO activado.\nSe pedirá número de empleado cada vez que llames un turno."
+      : "Modo OPCIONAL activado.\nNo se pedirá número de empleado al llamar turnos.";
     await aviso("Modo Empleado", msg, "morado");
   });
 }
@@ -759,8 +759,8 @@ function alternarCotizacion() {
     await aviso(
       "Modo Cotización",
       r.estado.ajustes.cotizacion_activa
-        ? "📝 Cotización ON activado.\nAl atender cada turno se solicitará automáticamente los últimos 6 dígitos de la cotización generada."
-        : "📝 Cotización OFF desactivado.\nNo se solicitará cotización al atender turnos.",
+        ? "Cotización ON activado.\nAl atender cada turno se solicitará automáticamente los últimos 6 dígitos de la cotización generada."
+        : "Cotización OFF desactivado.\nNo se solicitará cotización al atender turnos.",
       "cian"
     );
   });
@@ -772,14 +772,14 @@ function reiniciar() {
     const c = await pedirCredenciales("reiniciar el contador de turnos", true);
     if (!c) return;
     const ok = await confirmar({
-      titulo: "🔄 Confirmar Reinicio",
+      titulo: "Confirmar Reinicio",
       mensaje:
         "¿Reiniciar el contador de turnos a 0?\n\nSe reiniciará:\n• Contador de turnos generados → 0\n\nNO se borrarán:\n• Total de turnos atendidos\n• Total de turnos limpiados\n• Historial de atenciones\n• Estadísticas de tiempo\n\nEsta acción no se puede deshacer.",
     });
     if (!ok) return;
     const r = await api("/api/reiniciar", { method: "POST", body: { usuario: c.usuario, password: c.password } });
     aplicar(r.estado);
-    await aviso("✅ Reinicio Completado", "El contador de turnos ha sido reiniciado a 0.\nLas estadísticas acumuladas permanecen intactas.", "verde");
+    await aviso("Reinicio Completado", "El contador de turnos ha sido reiniciado a 0.\nLas estadísticas acumuladas permanecen intactas.", "verde");
   });
 }
 
@@ -788,7 +788,7 @@ function cerrarJornada() {
     const c = await pedirCredenciales("cerrar la sesión", true);
     if (!c) return;
     const ok = await confirmar({
-      titulo: "🏁 Cerrar jornada",
+      titulo: "Cerrar jornada",
       color: "rojo",
       mensaje:
         "¿Cerrar la jornada actual?\n\nSe guardará el resumen en tu historial y el contador de turnos volverá a 0. Los turnos que sigan en espera o en atención se darán por cerrados.\n\nEsta acción no se puede deshacer.",
@@ -797,7 +797,7 @@ function cerrarJornada() {
     const r = await api("/api/sesion/cerrar", { method: "POST", body: { usuario: c.usuario, password: c.password } });
     aplicar(r.estado);
     await dialogo({
-      titulo: "📊 Resumen de la Jornada",
+      titulo: "Resumen de la Jornada",
       color: "azul",
       clase: "ancho",
       contenido: [tablaPares(r.resumen)],
@@ -817,7 +817,7 @@ async function mostrarHistorial() {
       ["Empleados Activos", (s) => Object.entries(s.turnos_por_empleado || {}).map(([k, v]) => `Emp ${k}: ${v}`).join(", ")],
     ];
     await dialogo({
-      titulo: "📜 Historial de Jornadas",
+      titulo: "Historial de Jornadas",
       color: "naranja",
       clase: "ancho",
       contenido: [tablaDatos(cols, sesiones, "No hay jornadas registradas todavía.")],
@@ -832,7 +832,7 @@ function abrirLista(tipo) {
   const color = espera ? "azul" : "verde";
   let seleccion = null;
 
-  const instr = el("p", "dlg-desc", "💡 Selecciona un turno y presiona Retroceso (Backspace) para eliminarlo");
+  const instr = el("p", "dlg-desc", "Selecciona un turno y presiona Retroceso (Backspace) para eliminarlo");
   const tabla = el("table", "tabla");
   const thead = el("thead");
   const trh = el("tr");
@@ -885,12 +885,12 @@ function abrirLista(tipo) {
 
   listaActiva = { pintar };
   dialogo({
-    titulo: espera ? "📋 Lista Completa de Turnos en Espera" : "📋 Lista Completa de Turnos en Atención",
+    titulo: espera ? "Lista Completa de Turnos en Espera" : "Lista Completa de Turnos en Atención",
     color,
     clase: "ancho",
     contenido: [instr, envolver(tabla), contador],
     botones: [
-      { texto: "🗑️ Eliminar seleccionado", clase: "rosa", onClick: () => eliminar() },
+      { texto: "Eliminar seleccionado", clase: "rosa", onClick: () => eliminar() },
       { texto: "Cerrar", clase: color, valor: true },
     ],
     onMontar: (ctl) => {
@@ -926,20 +926,6 @@ function imprimirNuevo(t, est) {
    después imprime sola. Requiere que el equipo permita a Chrome acceder al dispositivo (en
    Windows, controlador WinUSB; ver README). Si falla, se imprime con el navegador. */
 let usbImpresora = null;   // { dev, ep }
-const CP858 = { "á": 0xA0, "é": 0x82, "í": 0xA1, "ó": 0xA2, "ú": 0xA3, "ñ": 0xA4, "Ñ": 0xA5, "ü": 0x81,
-                "Á": 0xB5, "É": 0x90, "Í": 0xD6, "Ó": 0xE0, "Ú": 0xE9, "¿": 0xA8, "¡": 0xAD, "°": 0xF8 };
-
-function bytesTexto(s) {
-  const out = [];
-  for (const ch of String(s)) {
-    const c = ch.codePointAt(0);
-    if (c >= 32 && c < 127) out.push(c);
-    else if (CP858[ch] !== undefined) out.push(CP858[ch]);
-    else out.push(0x3f);
-  }
-  return out;
-}
-
 async function usbAbrir(dev) {
   if (!dev.opened) await dev.open();
   if (dev.configuration === null) await dev.selectConfiguration(1);
@@ -976,48 +962,115 @@ async function usbObtener() {
   return usbAbrir(dev);
 }
 
+/* El ticket se dibuja como imagen (mismo diseño que la impresión del navegador: Arial,
+   mismos tamaños en mm, 8 puntos por mm) y se envía como mapa de bits ESC/POS. Así el
+   formato es idéntico y no depende de las fuentes ni de la página de códigos de la impresora. */
+function dibujarTicket(t, tipo, delante, cfg) {
+  const mm = 8;                                           // puntos por milímetro (203 dpi)
+  const util = (cfg.ancho_papel === 58 ? 48 : 72) * mm;   // zona imprimible, en puntos
+  const base = { mediano: 14, grande: 20, enorme: 26 }[cfg.tam_turno] || 20;
+  const ctx = document.createElement("canvas").getContext("2d");
+  const fuente = (mmTam, neg) => `${neg ? "bold " : ""}${Math.round(mmTam * mm)}px Arial, Helvetica, sans-serif`;
+
+  const envolver = (txt, f) => {
+    ctx.font = f;
+    const out = [];
+    let l = "";
+    for (const p of String(txt).split(" ")) {
+      const prueba = l ? l + " " + p : p;
+      if (ctx.measureText(prueba).width <= util || !l) l = prueba;
+      else { out.push(l); l = p; }
+    }
+    if (l) out.push(l);
+    return out;
+  };
+
+  const ops = [];     // { tipo: "texto"|"linea", ... , y }
+  let y = 3 * mm;
+  const texto = (txt, mmTam, neg, sepTop = 0, tamFijo) => {
+    const f = fuente(mmTam, neg);
+    y += sepTop * mm;
+    envolver(txt, f).forEach((l) => {
+      ops.push({ k: "t", l, f, y: y + mmTam * mm * 0.85 });
+      y += mmTam * mm * 1.15;
+    });
+  };
+  const linea = () => { y += 2.5 * mm; ops.push({ k: "l", y }); y += 0.4 * mm + 2.5 * mm; };
+
+  if (cfg.encabezado) texto(cfg.encabezado, 5, true);
+  if (cfg.subtitulo) texto(cfg.subtitulo, 3.6, false, 1);
+  if (cfg.mostrar_usuario && usuario) texto(usuario.nombre, 3.2, false, 1);
+  linea();
+  texto(tipo === "nuevo" ? "SU TURNO" : "TURNO EN ATENCIÓN", 4, false);
+  const tam = Math.min(base, (cfg.ancho_papel === 58 ? 48 : 72) / (String(t.codigo).length * 0.66));
+  y += 1.5 * mm;
+  texto(t.codigo, tam, true);
+  y += 1.5 * mm;
+  linea();
+  if (tipo === "nuevo") {
+    if (cfg.mostrar_espera) texto(delante > 0 ? `Turnos delante de usted: ${delante}` : "Usted es el siguiente en ser atendido", 3.8, false, 1);
+    if (cfg.mostrar_fecha && t.fecha) texto(t.fecha, 3.8, false, 1);
+  } else {
+    if (cfg.mostrar_empleado && t.empleado) texto(`Atiende: ${t.empleado}`, 3.8, false, 1);
+    if (cfg.mostrar_fecha && (t.llamado || t.fecha)) texto(t.llamado || t.fecha, 3.8, false, 1);
+  }
+  if (cfg.pie) { linea(); texto(cfg.pie, 3.4, false, 1); }
+  y += 7 * mm;
+
+  const cv = document.createElement("canvas");
+  cv.width = util;
+  cv.height = Math.ceil(y);
+  const c = cv.getContext("2d", { willReadFrequently: true });
+  c.fillStyle = "#fff";
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.fillStyle = "#000";
+  c.textAlign = "center";
+  ops.forEach((o) => {
+    if (o.k === "t") { c.font = o.f; c.fillText(o.l, util / 2, o.y); }
+    else {
+      c.save();
+      c.strokeStyle = "#000";
+      c.lineWidth = Math.max(2, 0.4 * mm);
+      c.setLineDash([2 * mm, 1 * mm]);
+      c.beginPath(); c.moveTo(0, o.y); c.lineTo(util, o.y); c.stroke();
+      c.restore();
+    }
+  });
+  return cv;
+}
+
+function canvasAEscPos(cv) {
+  const w = cv.width, h = cv.height, bpl = Math.ceil(w / 8);
+  const px = cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  const out = [0x1b, 0x40];                     // reiniciar
+  const BANDA = 128;
+  for (let y0 = 0; y0 < h; y0 += BANDA) {
+    const alto = Math.min(BANDA, h - y0);
+    out.push(0x1d, 0x76, 0x30, 0, bpl & 255, bpl >> 8, alto & 255, alto >> 8);   // GS v 0
+    for (let y = y0; y < y0 + alto; y++) {
+      for (let bx = 0; bx < bpl; bx++) {
+        let byte = 0;
+        for (let k = 0; k < 8; k++) {
+          const x = bx * 8 + k;
+          if (x < w) {
+            const i = (y * w + x) * 4;
+            if (px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11 < 140) byte |= 0x80 >> k;
+          }
+        }
+        out.push(byte);
+      }
+    }
+  }
+  return out;
+}
+
 function construirEscPos(lista, cfg) {
-  const cols = cfg.ancho_papel === 58 ? 32 : 48;
-  const maxMult = { mediano: 2, grande: 3, enorme: 4 }[cfg.tam_turno] || 3;
   const copias = Math.min(3, Math.max(1, Number(cfg.copias) || 1));
   const b = [];
-  const raw = (...x) => b.push(...x);
-  const linea = (txt = "") => { raw(...bytesTexto(txt), 0x0a); };
-  const centrado = (txt) => {
-    // parte textos largos en renglones del ancho del papel
-    const palabras = String(txt).split(" ");
-    let l = "";
-    for (const p of palabras) {
-      if ((l + " " + p).trim().length > cols) { if (l) linea(l); l = p.slice(0, cols); }
-      else l = (l + " " + p).trim();
-    }
-    if (l) linea(l);
-  };
-  const raya = () => linea("-".repeat(cols));
-
-  raw(0x1b, 0x40, 0x1b, 0x74, 19);          // reiniciar + página de códigos CP858
   lista.forEach(({ t, tipo, delante }) => {
     for (let i = 0; i < copias; i++) {
-      raw(0x1b, 0x61, 1);                    // centrar
-      if (cfg.encabezado) { raw(0x1b, 0x45, 1, 0x1d, 0x21, 0x11); centrado(cfg.encabezado.slice(0, cols / 2)); raw(0x1d, 0x21, 0, 0x1b, 0x45, 0); }
-      if (cfg.subtitulo) centrado(cfg.subtitulo);
-      if (cfg.mostrar_usuario && usuario) centrado(usuario.nombre);
-      raya();
-      linea(tipo === "nuevo" ? "SU TURNO" : "TURNO EN ATENCION");
-      const mult = Math.max(1, Math.min(maxMult, Math.floor(cols / String(t.codigo).length)));
-      raw(0x1b, 0x45, 1, 0x1d, 0x21, ((mult - 1) << 4) | (mult - 1));
-      linea(t.codigo);
-      raw(0x1d, 0x21, 0, 0x1b, 0x45, 0);
-      raya();
-      if (tipo === "nuevo") {
-        if (cfg.mostrar_espera) centrado(delante > 0 ? `Turnos delante de usted: ${delante}` : "Usted es el siguiente en ser atendido");
-        if (cfg.mostrar_fecha && t.fecha) centrado(t.fecha);
-      } else {
-        if (cfg.mostrar_empleado && t.empleado) centrado(`Atiende: ${t.empleado}`);
-        if (cfg.mostrar_fecha && (t.llamado || t.fecha)) centrado(t.llamado || t.fecha);
-      }
-      if (cfg.pie) { raya(); centrado(cfg.pie); }
-      raw(0x1b, 0x64, 4, 0x1d, 0x56, 0x42, 0);   // avanzar y cortar
+      b.push(...canvasAEscPos(dibujarTicket(t, tipo, delante, cfg)));
+      b.push(0x1b, 0x64, 3, 0x1d, 0x56, 0x42, 0);   // avanzar y cortar
     }
   });
   return new Uint8Array(b);
@@ -1129,8 +1182,8 @@ function configurarImpresion() {
     await cargarImpresion();
     const c = cfgImpresion;
     const campos = [
-      { name: "imprimir_nuevo", label: "Imprimir ticket al generar un turno nuevo (➕ Nuevo Turno)", tipo: "checkbox", marcado: c.imprimir_nuevo },
-      { name: "imprimir_siguiente", label: "Imprimir ticket al llamar el turno siguiente (Siguiente ▶)", tipo: "checkbox", marcado: c.imprimir_siguiente },
+      { name: "imprimir_nuevo", label: "Imprimir ticket al generar un turno nuevo (Nuevo Turno)", tipo: "checkbox", marcado: c.imprimir_nuevo },
+      { name: "imprimir_siguiente", label: "Imprimir ticket al llamar el turno siguiente (botón Siguiente)", tipo: "checkbox", marcado: c.imprimir_siguiente },
       { name: "metodo", label: "Método de impresión:", tipo: "select", valor: c.metodo, opciones: [["navegador", "Navegador (muestra el diálogo, salvo modo --kiosk-printing)"], ["usb", "USB directa ESC/POS (automática, sin diálogo)"]] },
       { name: "ancho_papel", label: "Ancho del papel:", tipo: "select", valor: c.ancho_papel, opciones: [["80", "80 mm (ZKTeco 8012 y similares)"], ["58", "58 mm"]] },
       { name: "tam_turno", label: "Tamaño del número de turno:", tipo: "select", valor: c.tam_turno, opciones: [["mediano", "Mediano"], ["grande", "Grande"], ["enorme", "Enorme"]] },
@@ -1146,27 +1199,27 @@ function configurarImpresion() {
     const aCfg = (v) => ({ ...v, ancho_papel: Number(v.ancho_papel), copias: Number(v.copias) });
 
     const v = await formulario({
-      titulo: "🖨️ Configuración de impresión",
+      titulo: "Configuración de impresión",
       color: "cian",
       descripcion: "Con «Navegador» se usa la impresora del diálogo de impresión; con «USB directa» el ticket sale solo, sin ventana (vincula la impresora una vez). Los cambios son solo de tu sesión.",
       campos,
-      aceptar: "💾 Guardar",
+      aceptar: "Guardar",
       botonesExtra: [
         {
-          texto: "🔌 Vincular impresora USB",
+          texto: "Vincular impresora USB",
           clase: "naranja",
           onClick: async () => {
             try {
               const dev = await usbVincular();
-              await aviso("Impresora vinculada", `✅ ${dev.productName || "Impresora USB"} lista. Elige «USB directa» y guarda.`, "verde");
+              await aviso("Impresora vinculada", `${dev.productName || "Impresora USB"} lista. Elige «USB directa» y guarda.`, "verde");
             } catch (e) {
               if (e.name !== "NotFoundError") await aviso("No se pudo vincular", e.message || String(e), "rojo");
             }
           },
         },
         {
-          texto: "🖨️ Imprimir prueba",
-          clase: "azul",
+          texto: "Imprimir prueba",
+          clase: "gris",
           onClick: (valores) => {
             const ahora = new Date().toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" });
             const demo = { codigo: "T-001", fecha: ahora, llamado: ahora, empleado: "VEN 02" };
@@ -1180,11 +1233,11 @@ function configurarImpresion() {
           cfgImpresion = { ...IMPRESION_DEFECTO, ...r.config };
           return null;
         } catch (e) {
-          return "❌ " + e.message;
+          return "" + e.message;
         }
       },
     });
-    if (v) await aviso("Impresión", "✅ Configuración de impresión guardada.", "verde");
+    if (v) await aviso("Impresión", "Configuración de impresión guardada.", "verde");
   });
 }
 
@@ -1203,7 +1256,7 @@ async function reimprimir() {
     botones.push({ texto: "Cancelar", clase: "gris", valor: null });
 
     const opcion = await dialogo({
-      titulo: "🖨️ Reimprimir ticket",
+      titulo: "Reimprimir ticket",
       color: "cian",
       contenido: [el("p", "dlg-msg", "¿Qué ticket quieres volver a imprimir?")],
       botones,
@@ -1240,7 +1293,7 @@ async function descargarPDF(usuarioId, btn) {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   } catch (e) {
-    await aviso("⚠️ No se pudo descargar el PDF", e.message, "naranja");
+    await aviso("No se pudo descargar el PDF", e.message, "naranja");
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = textoOriginal; }
   }
@@ -1249,7 +1302,7 @@ async function descargarPDF(usuarioId, btn) {
 /* ---------------- Mi contraseña ---------------- */
 async function cambiarClave(obligatoria = false) {
   const v = await formulario({
-    titulo: obligatoria ? "🔑 Elige una contraseña nueva" : "🔑 Cambiar mi contraseña",
+    titulo: obligatoria ? "Elige una contraseña nueva" : "Cambiar mi contraseña",
     color: "naranja",
     bloqueante: obligatoria,
     descripcion: obligatoria ? "Por seguridad debes cambiar tu contraseña antes de continuar." : undefined,
@@ -1258,7 +1311,7 @@ async function cambiarClave(obligatoria = false) {
       { name: "nueva", label: "Nueva contraseña (mín. 6 caracteres):", tipo: "password", autocomplete: "new-password" },
       { name: "confirmar", label: "Confirmar nueva contraseña:", tipo: "password", autocomplete: "new-password" },
     ],
-    aceptar: "💾 Guardar",
+    aceptar: "Guardar",
     cancelar: obligatoria ? "Salir" : "Cancelar",
     validar: async (val) => {
       try {
@@ -1266,7 +1319,7 @@ async function cambiarClave(obligatoria = false) {
         usuario = r.usuario;
         return null;
       } catch (e) {
-        return "❌ " + e.message;
+        return "" + e.message;
       }
     },
   });
@@ -1274,7 +1327,7 @@ async function cambiarClave(obligatoria = false) {
     if (obligatoria) await salir();
     return false;
   }
-  await aviso("Contraseña actualizada", "✅ Tu contraseña se cambió correctamente.\nLas demás sesiones abiertas con tu usuario se cerraron.", "verde");
+  await aviso("Contraseña actualizada", "Tu contraseña se cambió correctamente.\nLas demás sesiones abiertas con tu usuario se cerraron.", "verde");
   return true;
 }
 
@@ -1388,13 +1441,13 @@ function mostrarEstadisticas(usuarioId) {
     ));
 
     dialogo({
-      titulo: propia ? "📊 Mis estadísticas" : `📊 Estadísticas de ${d.usuario.nombre}`,
+      titulo: propia ? "Mis estadísticas" : `Estadísticas de ${d.usuario.nombre}`,
       color: "azulgris",
       clase: "ancho",
       contenido: nodos,
       botones: [
-        { texto: "📄 Descargar PDF", clase: "verde", onClick: (ctl, btn) => descargarPDF(usuarioId, btn) },
-        { texto: "🔄 Actualizar", clase: "azul", onClick: async (ctl) => { ctl.cerrar(true); } },
+        { texto: "Descargar PDF", clase: "verde", onClick: (ctl, btn) => descargarPDF(usuarioId, btn) },
+        { texto: "Actualizar", clase: "azul", onClick: async (ctl) => { ctl.cerrar(true); } },
         { texto: "Cerrar", clase: "gris", valor: false },
       ],
     }).then((recargar) => { if (recargar) mostrarEstadisticas(usuarioId); });
@@ -1447,14 +1500,14 @@ function abrirAdmin() {
         celdaUsuario,
         el("td", "izq", u.nombre),
         el("td", null, u.es_admin ? "Administrador" : "Usuario"),
-        el("td", null, u.activo ? "✅ Con acceso" : "⛔ Sin acceso"),
+        el("td", null, u.activo ? "Con acceso" : "Sin acceso"),
         el("td", null, u.ultimo_acceso || "Nunca"),
         el("td", null, `${u.en_espera} / ${u.en_atencion}`)
       );
 
       const acc = el("div", "acciones");
       acc.append(
-        boton(u.activo ? "⛔ Quitar acceso" : "✅ Dar acceso", u.activo ? "rojo" : "verde", () => accion(async () => {
+        boton(u.activo ? "Quitar acceso" : "Dar acceso", u.activo ? "rojo" : "verde", () => accion(async () => {
           if (u.activo) {
             const ok = await confirmar({ titulo: "Quitar acceso", mensaje: `¿Quitar el acceso a ${u.nombre} (${u.usuario})?\n\nSu sesión se cerrará de inmediato. Sus datos se conservan.` });
             if (!ok) return;
@@ -1469,28 +1522,28 @@ function abrirAdmin() {
           if (!ok) return;
           await api(`/api/admin/usuarios/${u.id}`, { method: "PATCH", body: { es_admin: !u.es_admin } });
         }), yo),
-        boton("🔑 Clave", "naranja", () => accion(async () => {
+        boton("Clave", "naranja", () => accion(async () => {
           const v = await formulario({
-            titulo: `🔑 Nueva contraseña para ${u.usuario}`,
+            titulo: `Nueva contraseña para ${u.usuario}`,
             color: "naranja",
             campos: [
               { name: "password", label: "Nueva contraseña (mín. 6 caracteres):", tipo: "password", autocomplete: "new-password" },
               { name: "debe_cambiar", label: "Pedirle que la cambie al entrar", tipo: "checkbox", marcado: true },
             ],
-            aceptar: "💾 Guardar",
+            aceptar: "Guardar",
             validar: async (val) => {
               try {
                 await api(`/api/admin/usuarios/${u.id}`, { method: "PATCH", body: val });
                 return null;
               } catch (e) {
-                return "❌ " + e.message;
+                return "" + e.message;
               }
             },
           });
           if (v) await aviso("Contraseña actualizada", `La contraseña de ${u.usuario} se cambió y sus sesiones abiertas se cerraron.`, "verde");
         }), yo),
-        boton("📊 Estadísticas", "azulgris", () => { mostrarEstadisticas(u.id); }),
-        boton("♻️ Inicializar", "cafe", () => accion(async () => {
+        boton("Estadísticas", "azulgris", () => { mostrarEstadisticas(u.id); }),
+        boton("Inicializar", "cafe", () => accion(async () => {
           const ok = await confirmar({
             titulo: "Inicializar turnero",
             mensaje: `Se cerrará la jornada de ${u.nombre} (queda en su historial) y su turnero volverá a empezar desde cero.\n\nLos turnos pendientes se darán por cerrados.\n\n¿Continuar?`,
@@ -1498,14 +1551,14 @@ function abrirAdmin() {
           if (!ok) return;
           const r = await api(`/api/admin/usuarios/${u.id}/inicializar`, { method: "POST", body: {} });
           await dialogo({
-            titulo: `📊 Resumen de la jornada de ${u.usuario}`,
+            titulo: `Resumen de la jornada de ${u.usuario}`,
             color: "azul",
             clase: "ancho",
             contenido: [tablaPares(r.resumen)],
             botones: [{ texto: "Cerrar", clase: "azul", valor: true }],
           });
         })),
-        boton("🔐 Claves sesión", "azulgris", () => accion(async () => {
+        boton("Claves sesión", "azulgris", () => accion(async () => {
           const ok = await confirmar({
             titulo: "Restablecer claves de la sesión",
             mensaje: `Se borrarán las claves de administrador y sub-administrador del turnero de ${u.nombre}.\n\nLa próxima vez que use una acción protegida tendrá que crearlas de nuevo con su contraseña de acceso.\n\n¿Continuar?`,
@@ -1525,7 +1578,7 @@ function abrirAdmin() {
   function nuevoUsuario() {
     return accion(async () => {
       const v = await formulario({
-        titulo: "➕ Nuevo usuario",
+        titulo: "Nuevo usuario",
         color: "verde",
         descripcion: "Su turnero se crea vacío y listo para usar.",
         campos: [
@@ -1535,30 +1588,30 @@ function abrirAdmin() {
           { name: "es_admin", label: "Es administrador", tipo: "checkbox" },
           { name: "debe_cambiar", label: "Pedirle que cambie la clave al entrar", tipo: "checkbox", marcado: true },
         ],
-        aceptar: "✅ Crear",
+        aceptar: "Crear",
         validar: async (val) => {
           try {
             await api("/api/admin/usuarios", { method: "POST", body: val });
             return null;
           } catch (e) {
-            return "❌ " + e.message;
+            return "" + e.message;
           }
         },
       });
-      if (v) await aviso("Usuario creado", `✅ Se creó el usuario ${v.usuario.trim().toLowerCase()}.\nYa puede iniciar sesión con la contraseña que le asignaste.`, "verde");
+      if (v) await aviso("Usuario creado", `Se creó el usuario ${v.usuario.trim().toLowerCase()}.\nYa puede iniciar sesión con la contraseña que le asignaste.`, "verde");
     });
   }
 
   dialogo({
-    titulo: "👥 Administración de usuarios",
+    titulo: "Administración de usuarios",
     color: "morado",
     clase: "ancho",
     contenido: [ayuda, envolver(tabla), msg],
     botones: [
-      { texto: "➕ Nuevo usuario", clase: "verde", onClick: () => nuevoUsuario() },
+      { texto: "Nuevo usuario", clase: "verde", onClick: () => nuevoUsuario() },
       { texto: "Cerrar", clase: "gris", valor: true },
     ],
-    onMontar: () => { cargar().catch((e) => { msg.textContent = "❌ " + e.message; }); },
+    onMontar: () => { cargar().catch((e) => { msg.textContent = "" + e.message; }); },
   });
 }
 
@@ -1585,7 +1638,7 @@ function abrirMensajesAdmin() {
       const tr = el("tr", m.activo ? "" : "inactivo");
       const acc = el("div", "acciones");
       if (m.activo) {
-        const b = el("button", "btn rosa", "🗑️ Retirar");
+        const b = el("button", "btn rosa", "Retirar");
         b.type = "button";
         b.addEventListener("click", async () => {
           msg.textContent = "";
@@ -1605,7 +1658,7 @@ function abrirMensajesAdmin() {
         el("td", null, m.para),
         el("td", null, m.creado),
         el("td", null, `${m.leidos} de ${m.total}`),
-        el("td", null, m.activo ? "📢 Activo" : "Retirado"),
+        el("td", null, m.activo ? "Activo" : "Retirado"),
         td
       );
       tbody.append(tr);
@@ -1622,24 +1675,24 @@ function abrirMensajesAdmin() {
         ...activos.map((u) => ({ name: `u_${u.id}`, label: `Solo a: ${u.nombre} (${u.usuario})`, tipo: "checkbox" })),
       ];
       const v = await formulario({
-        titulo: "📢 Nuevo mensaje",
+        titulo: "Nuevo mensaje",
         color: "cian",
         descripcion: "Si marcas «TODOS», se ignoran las casillas de usuarios individuales.",
         campos,
-        aceptar: "📢 Enviar",
+        aceptar: "Enviar",
         validar: async (val) => {
           const texto = val.texto.trim();
-          if (!texto) return "❌ Escribe el mensaje";
+          if (!texto) return "Escribe el mensaje";
           let destinatarios = null;
           if (!val.todos) {
             destinatarios = activos.filter((u) => val[`u_${u.id}`]).map((u) => u.id);
-            if (!destinatarios.length) return "❌ Elige al menos un destinatario o marca «TODOS»";
+            if (!destinatarios.length) return "Elige al menos un destinatario o marca «TODOS»";
           }
           try {
             await api("/api/admin/mensajes", { method: "POST", body: { texto, destinatarios } });
             return null;
           } catch (e) {
-            return "❌ " + e.message;
+            return "" + e.message;
           }
         },
       });
@@ -1648,15 +1701,15 @@ function abrirMensajesAdmin() {
   }
 
   dialogo({
-    titulo: "📢 Mensajes en pantalla",
+    titulo: "Mensajes en pantalla",
     color: "cian",
     clase: "ancho",
     contenido: [ayuda, envolver(tabla), vacio, msg],
     botones: [
-      { texto: "➕ Nuevo mensaje", clase: "cian", onClick: () => nuevoMensaje() },
+      { texto: "Nuevo mensaje", clase: "cian", onClick: () => nuevoMensaje() },
       { texto: "Cerrar", clase: "gris", valor: true },
     ],
-    onMontar: () => { cargar().catch((e) => { msg.textContent = "❌ " + e.message; }); },
+    onMontar: () => { cargar().catch((e) => { msg.textContent = "" + e.message; }); },
   });
 }
 
@@ -1707,7 +1760,7 @@ function init() {
       $("#login-password").value = "";
       await entrar(r.usuario);
     } catch (e) {
-      err.textContent = "❌ " + e.message;
+      err.textContent = "" + e.message;
       $("#login-password").value = "";
       $("#login-password").focus();
     } finally {
