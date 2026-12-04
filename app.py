@@ -775,7 +775,7 @@ def limpiar_espera():
     if en_atencion > 0:
         raise ApiError(
             "No puedes limpiar la espera.\n\n"
-            f"🟢 Hay {en_atencion} turno(s) en atención.\n"
+            f"Hay {en_atencion} turno(s) en atención.\n"
             "La ventana de espera NO puede quedarse vacía mientras haya turnos "
             "en atención.\n\n"
             "Primero devuelve o atiende los turnos en atención, "
@@ -814,7 +814,7 @@ def limpiar_atencion():
     if en_espera > 0:
         raise ApiError(
             "No puedes limpiar la atención.\n\n"
-            f"🔵 Hay {en_espera} turno(s) en espera.\n"
+            f"Hay {en_espera} turno(s) en espera.\n"
             "No puede vaciarse una ventana mientras la otra tiene turnos "
             "pendientes.\n\n"
             "Primero atiende o devuelve los turnos en espera, "
@@ -853,8 +853,8 @@ def reiniciar():
         raise ApiError(
             "No se puede reiniciar el sistema.\n\n"
             "Las ventanas deben tener la misma cantidad de turnos:\n"
-            f"🔵 Turnos en espera: {espera}\n"
-            f"🟢 Turnos en atención: {atencion}\n\n"
+            f"Turnos en espera: {espera}\n"
+            f"Turnos en atención: {atencion}\n\n"
             "No puede vaciarse una ventana si la otra tiene turnos.",
             409,
         )
