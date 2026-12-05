@@ -63,21 +63,21 @@ Al arrancar, la app **migra sola** tu base de Neon sin borrar nada:
 ### Iniciar sesión
 Entra con tu usuario y contraseña. Si el administrador te asignó una clave temporal, la página te pedirá cambiarla antes de continuar. La sesión dura 12 horas y se renueva mientras la uses. Puedes tener sesiones abiertas desde varios equipos a la vez.
 
-### Administrador (botón 👥 Usuarios)
-- **➕ Nuevo usuario**: usuario, nombre, contraseña inicial, si es administrador y si debe cambiar la clave al entrar. Su turnero se crea vacío.
-- **⛔ Quitar acceso / ✅ Dar acceso**: quitar el acceso cierra su sesión al instante; sus datos se conservan y se pueden reactivar.
+### Administrador (botón Usuarios)
+- **Nuevo usuario**: usuario, nombre, contraseña inicial, si es administrador y si debe cambiar la clave al entrar. Su turnero se crea vacío.
+- **Quitar acceso / Dar acceso**: quitar el acceso cierra su sesión al instante; sus datos se conservan y se pueden reactivar.
 - **Hacer admin / Quitar admin**: un administrador puede gestionar usuarios.
-- **🔑 Clave**: restablece la contraseña de otro usuario y cierra sus sesiones abiertas.
-- **📊 Estadísticas**: abre las estadísticas de ese usuario.
-- **🔐 Claves sesión**: borra las claves de administrador/sub-administrador del turnero de ese usuario (por si las olvidó); tendrá que crearlas de nuevo.
-- **♻️ Inicializar**: cierra la jornada del usuario (queda en su historial) y deja su turnero en blanco.
-- No puedes quitarte el acceso, cambiar tu propio rol ni restablecer tu propia clave desde ahí (usa **🔑 Mi clave**). Así siempre queda al menos un administrador activo.
+- **Clave**: restablece la contraseña de otro usuario y cierra sus sesiones abiertas.
+- **Estadísticas**: abre las estadísticas de ese usuario.
+- **Claves sesión**: borra las claves de administrador/sub-administrador del turnero de ese usuario (por si las olvidó); tendrá que crearlas de nuevo.
+- **Inicializar**: cierra la jornada del usuario (queda en su historial) y deja su turnero en blanco.
+- No puedes quitarte el acceso, cambiar tu propio rol ni restablecer tu propia clave desde ahí (usa **Mi clave**). Así siempre queda al menos un administrador activo.
 - No hay botón de borrar usuarios a propósito: así se conservan sus estadísticas. Quitarles el acceso los deja inutilizables.
 
-### Mensajes en pantalla (botón 📢 Mensajes, solo administradores)
-- **➕ Nuevo mensaje**: escribe el texto (máx. 500 caracteres) y elige **todos los usuarios** o solo algunos.
+### Mensajes en pantalla (botón Mensajes, solo administradores)
+- **Nuevo mensaje**: escribe el texto (máx. 500 caracteres) y elige **todos los usuarios** o solo algunos.
 - Cada usuario ve el mensaje en una ventana al iniciar sesión (o en cuanto llega, si ya estaba conectado, sin interrumpir lo que esté haciendo) y debe pulsar **«Entendido»**. Si no lo confirma, vuelve a aparecer en su próximo inicio de sesión.
-- La tabla muestra a quién va dirigido, cuándo se envió y cuántos lo han confirmado (`3 de 5`). **🗑️ Retirar** deja de mostrarlo a quienes aún no lo confirmaron.
+- La tabla muestra a quién va dirigido, cuándo se envió y cuántos lo han confirmado (`3 de 5`). **Retirar** deja de mostrarlo a quienes aún no lo confirmaron.
 - Los mensajes no aparecen en el Modo Pantalla (para no tapar un monitor sin nadie que pulse el botón).
 
 ### Claves de la sesión: administrador y sub-administrador
@@ -87,31 +87,31 @@ Dentro de su turnero, cada usuario tiene **dos cuentas propias** que autorizan l
 |---|---|
 | Cambiar el modo de empleado (obligatorio / opcional) | Solo administrador de la sesión |
 | Cambiar el modo de cotización (ON / OFF) | Solo administrador de la sesión |
-| 🔑 Cambiar Clave (de administrador o de sub-administrador) | Solo administrador de la sesión |
-| 🔄 Reiniciar Turnos | Administrador o sub-administrador |
-| 🏁 Cerrar Jornada | Administrador o sub-administrador |
+| Cambiar Clave (de administrador o de sub-administrador) | Solo administrador de la sesión |
+| Reiniciar Turnos | Administrador o sub-administrador |
+| Cerrar Jornada | Administrador o sub-administrador |
 
 - **Primera vez**: al usar una de esas acciones, la página pide crear las dos cuentas (usuario y contraseña de cada una). Para confirmar que eres tú, pide antes tu contraseña de acceso, y las claves nuevas deben ser distintas de ella y entre sí. No hay claves por defecto.
-- **Si las olvidas**: un administrador del sistema puede restablecerlas desde **👥 Usuarios → 🔐 Claves sesión** y se crean de nuevo.
+- **Si las olvidas**: un administrador del sistema puede restablecerlas desde **Usuarios → Claves sesión** y se crean de nuevo.
 - Bloqueo temporal tras 5 intentos fallidos de estas claves.
-- Cada usuario cambia **su contraseña de acceso** con **🔑 Contraseña de acceso** (barra superior); no confundir con **🔑 Cambiar Clave** (claves de la sesión).
+- Cada usuario cambia **su contraseña de acceso** con **Contraseña de acceso** (barra superior); no confundir con **Cambiar Clave** (claves de la sesión).
 
 ### Mi turnero
-Igual que antes: paneles de **espera** y **atención**, empleado obligatorio u opcional, cotización de 6 dígitos, regla de paridad al limpiar y reiniciar, historial y **🖥️ Modo Pantalla** (`/?modo=pantalla`, muestra el turnero del usuario que tiene la sesión abierta).
+Igual que antes: paneles de **espera** y **atención**, empleado obligatorio u opcional, cotización de 6 dígitos, regla de paridad al limpiar y reiniciar, historial y **Modo Pantalla** (`/?modo=pantalla`, muestra el turnero del usuario que tiene la sesión abierta).
 
-Los **⚙️ Controles de mi turnero** (parte inferior) son un panel desplegable: pulsa su título para ocultarlos o mostrarlos; la página recuerda cómo lo dejaste.
+Los **Controles de mi turnero** (parte inferior) son un panel desplegable: pulsa su título para ocultarlos o mostrarlos; la página recuerda cómo lo dejaste.
 
 Los modos de empleado y cotización, **Reiniciar Turnos** y **Cerrar Jornada** piden las claves de la sesión (ver arriba).
 
-**🏁 Cerrar Jornada** guarda el resumen en tu historial y empieza una jornada nueva con el contador en 0. Para salir de tu cuenta usa **🚪 Salir**.
+**Cerrar Jornada** guarda el resumen en tu historial y empieza una jornada nueva con el contador en 0. Para salir de tu cuenta usa **Salir**.
 
-### 🖨️ Impresión de tickets
-Botón **🖨️ Impresión** (controles del turnero). Cada sesión guarda su propia configuración:
-- **Cuándo imprimir**: al generar un turno nuevo (➕ Nuevo Turno, ticket para el cliente) y/o al llamar el turno siguiente (Siguiente ▶, ticket del turno llamado). Ambas opciones vienen desactivadas.
+### Impresión de tickets
+Botón **Impresión** (controles del turnero). Cada sesión guarda su propia configuración:
+- **Cuándo imprimir**: al generar un turno nuevo (Nuevo Turno, ticket para el cliente) y/o al llamar el turno siguiente (Siguiente, ticket del turno llamado). Ambas opciones vienen desactivadas.
 - **Papel**: 80 mm (zona útil 72 mm) o 58 mm (48 mm). El número del turno se reduce solo si no cabe.
 - **Contenido**: encabezado, subtítulo y pie de texto libre, tamaño del número (mediano, grande, enorme), número de copias (1 a 3), y casillas para mostrar fecha y hora, cuántos turnos hay delante, el empleado que atiende y el nombre de la sesión.
-- **🖨️ Imprimir prueba** imprime un ticket de cada tipo con los valores que tengas en pantalla, sin guardarlos.
-- **🖨️ Reimprimir** (o `Alt+P`) vuelve a imprimir el último turno en espera o el que está en atención.
+- **Imprimir prueba** imprime un ticket de cada tipo con los valores que tengas en pantalla, sin guardarlos.
+- **Reimprimir** (o `Alt+P`) vuelve a imprimir el último turno en espera o el que está en atención.
 
 **Cómo funciona**: la página imprime desde el navegador, así que sirve cualquier impresora instalada en *esa* computadora. El servidor en Render no puede alcanzar una impresora USB local.
 
@@ -119,7 +119,7 @@ Botón **🖨️ Impresión** (controles del turnero). Cada sesión guarda su pr
 1. Instala el controlador de la impresora en el equipo donde está conectada: el de la ZKTeco, o uno genérico de impresora de recibos de 80 mm. El controlador «Generic / Text Only» no sirve, porque solo imprime texto plano y no el diseño del ticket.
 2. En las preferencias del controlador, elige papel de **80 mm de rollo** (por ejemplo «80mm x Receipt» o «Roll Paper 80 mm») y activa el corte automático al final de cada documento.
 3. En el diálogo de impresión del navegador: destino = la ZKTeco, **Márgenes: Ninguno**, **Escala: 100 %**, y desactiva **Encabezados y pies de página**.
-4. Pulsa **🖨️ Impresión → Imprimir prueba** y ajusta ancho y tamaño hasta que el ticket quede bien centrado.
+4. Pulsa **Impresión → Imprimir prueba** y ajusta ancho y tamaño hasta que el ticket quede bien centrado.
 
 **Imprimir sin ventana de confirmación (Chrome / Edge)**: por seguridad el navegador siempre pregunta, salvo que lo abras en modo de impresión directa. Pon la ZKTeco como impresora **predeterminada** de Windows y crea un acceso directo al navegador con el parámetro `--kiosk-printing`, por ejemplo:
 
@@ -128,14 +128,14 @@ Botón **🖨️ Impresión** (controles del turnero). Cada sesión guarda su pr
 ```
 Ciérralo por completo antes de abrirlo con ese acceso directo. Así, cada turno imprime al instante sin diálogo.
 
-**Impresión automática sin ventana (recomendada): USB directa**. En **🖨️ Impresión** elige *Método = USB directa ESC/POS*, pulsa **🔌 Vincular impresora USB**, selecciona la ZKTeco y guarda. Desde ese momento cada turno sale solo, con corte, sin diálogo. Requisitos: Chrome o Edge, página en https (Render ya lo es) y en Windows que la impresora use el controlador **WinUSB** (con la herramienta gratuita Zadig: *Options → List all devices →* tu impresora *→ WinUSB → Replace Driver*); con eso deja de aparecer como impresora normal de Windows, así que el método *Navegador* ya no funcionará en ese equipo. En Linux/ChromeOS/macOS normalmente funciona sin cambiar nada. Si la impresión USB falla, el sistema vuelve automáticamente al método del navegador. La ZKTeco 8012 también se puede conectar por red/serie, pero la vinculación directa solo cubre USB.
+**Impresión automática sin ventana (recomendada): USB directa**. En **Impresión** elige *Método = USB directa ESC/POS*, pulsa **Vincular impresora USB**, selecciona la ZKTeco y guarda. Desde ese momento cada turno sale solo, con corte, sin diálogo. El ticket se envía como imagen con el mismo diseño que la impresión del navegador (no depende de las fuentes de la impresora). Si ves el ticket muy chico o cortado, cambia *Ancho del papel* (80/58 mm) y *Tamaño del número*. Requisitos: Chrome o Edge, página en https (Render ya lo es) y en Windows que la impresora use el controlador **WinUSB** (con la herramienta gratuita Zadig: *Options → List all devices →* tu impresora *→ WinUSB → Replace Driver*); con eso deja de aparecer como impresora normal de Windows, así que el método *Navegador* ya no funcionará en ese equipo. En Linux/ChromeOS/macOS normalmente funciona sin cambiar nada. Si la impresión USB falla, el sistema vuelve automáticamente al método del navegador. La ZKTeco 8012 también se puede conectar por red/serie, pero la vinculación directa solo cubre USB.
 
 **Limitaciones**: el navegador no envía comandos propios de la impresora (como el corte), así que el corte depende del controlador. Si necesitas impresión directa por USB/red con comandos ESC/POS, haría falta un pequeño programa intermedio en la computadora del mostrador; no está incluido.
 
-### 📊 Mis estadísticas
+### Mis estadísticas
 - **Jornada actual**: turnos generados, atendidos, limpiados, cotizaciones, empleados distintos, tiempos promedio, mínimo, máximo y total, tabla por empleado y detalle turno por turno.
 - **Acumulado**: lo mismo sobre todas tus jornadas, más desglose por empleado, por día, por hora del día y la lista de jornadas cerradas.
-- **📄 Descargar PDF**: genera un informe en A4 con todo lo anterior (tarjetas de totales, tablas, detalle turno por turno y gráfica por hora). Cada usuario descarga el suyo; un administrador puede descargar el de cualquier usuario desde 👥 Usuarios → 📊 Estadísticas.
+- **Descargar PDF**: genera un informe en A4 con todo lo anterior (tarjetas de totales, tablas, detalle turno por turno y gráfica por hora). Cada usuario descarga el suyo; un administrador puede descargar el de cualquier usuario desde Usuarios → Estadísticas.
 
 ### Atajos de teclado
 Los navegadores reservan `Ctrl+N`, `Ctrl+L`, etc., así que se usan combinaciones con **Alt**:
@@ -171,3 +171,7 @@ Sin `.env`, entra con `admin` / `admin123` y la página te pedirá cambiar la cl
 ## Notas del plan gratuito
 - Render gratis duerme el servicio tras un rato sin visitas; la primera carga puede tardar ~1 minuto.
 - Neon suspende la base sin uso y se reactiva sola. Si ves un error de conexión por `channel_binding`, quita ese parámetro de la cadena.
+
+---
+
+**Versión con interfaz limpia.** Mismas funciones que la versión anterior, con una paleta de cuatro colores (azul = acción principal y espera, verde = atención, rojo = acciones destructivas, gris = el resto), botones secundarios con contorno, tarjetas blancas para los paneles y sin emojis en la interfaz. Para ajustar los colores edita las variables al inicio de `static/css/style.css`.
