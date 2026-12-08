@@ -1757,6 +1757,22 @@ def admin_mensaje_retirar(mid):
     return jsonify({"ok": True})
 
 
+@app.delete("/api/admin/mensajes/<int:mid>/borrar")
+@admin_requerido
+def admin_mensaje_borrar(mid):
+    """Borra un mensaje de forma definitiva (también los que ya se mostraron o se
+    retiraron), junto con sus confirmaciones de lectura."""
+    m = db.session.get(Mensaje, mid)
+    if m is None:
+        raise ApiError("El mensaje no existe.", 404)
+    db.session.execute(
+        MensajeLeido.__table__.delete().where(MensajeLeido.mensaje_id == mid)
+    )
+    db.session.delete(m)
+    db.session.commit()
+    return jsonify({"ok": True})
+
+
 @app.post("/api/admin/usuarios/<int:uid>/inicializar")
 @admin_requerido
 def admin_inicializar(uid):

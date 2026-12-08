@@ -61,7 +61,7 @@ Al arrancar, la app **migra sola** tu base de Neon sin borrar nada:
 ## Uso
 
 ### Iniciar sesión
-Entra con tu usuario y contraseña. Si el administrador te asignó una clave temporal, la página te pedirá cambiarla antes de continuar. La sesión dura 12 horas y se renueva mientras la uses. Puedes tener sesiones abiertas desde varios equipos a la vez.
+El sitio **siempre abre en la pantalla de inicio de sesión** (también al recargar la página). Entra con tu usuario y contraseña. Si el administrador te asignó una clave temporal, la página te pedirá cambiarla antes de continuar. La **primera vez que se abre cada cuenta** (o después de que un administrador las restablezca) la página pide crear las claves de administrador y sub-administrador del turnero antes de dejarte trabajar; si eliges «Salir», se cierra la sesión. La sesión dura 12 horas y se renueva mientras la uses. Puedes tener sesiones abiertas desde varios equipos a la vez.
 
 ### Administrador (botón 👥 Usuarios)
 - **➕ Nuevo usuario**: usuario, nombre, contraseña inicial, si es administrador y si debe cambiar la clave al entrar. Su turnero se crea vacío.
@@ -77,7 +77,8 @@ Entra con tu usuario y contraseña. Si el administrador te asignó una clave tem
 ### Mensajes en pantalla (botón 📢 Mensajes, solo administradores)
 - **➕ Nuevo mensaje**: escribe el texto (máx. 500 caracteres) y elige **todos los usuarios** o solo algunos.
 - Cada usuario ve el mensaje en una ventana al iniciar sesión (o en cuanto llega, si ya estaba conectado, sin interrumpir lo que esté haciendo) y debe pulsar **«Entendido»**. Si no lo confirma, vuelve a aparecer en su próximo inicio de sesión.
-- La tabla muestra a quién va dirigido, cuándo se envió y cuántos lo han confirmado (`3 de 5`). **🗑️ Retirar** deja de mostrarlo a quienes aún no lo confirmaron.
+- La tabla muestra a quién va dirigido, cuándo se envió y cuántos lo han confirmado (`3 de 5`). **🗑️ Retirar** deja de mostrarlo a quienes aún no lo confirmaron (sigue en la lista).
+- **❌ Borrar** elimina el mensaje definitivamente, aunque ya se haya mostrado, confirmado o retirado, junto con sus confirmaciones. No se puede deshacer.
 - Los mensajes no aparecen en el Modo Pantalla (para no tapar un monitor sin nadie que pulse el botón).
 
 ### Claves de la sesión: administrador y sub-administrador
@@ -91,7 +92,7 @@ Dentro de su turnero, cada usuario tiene **dos cuentas propias** que autorizan l
 | 🔄 Reiniciar Turnos | Administrador o sub-administrador |
 | 🏁 Cerrar Jornada | Administrador o sub-administrador |
 
-- **Primera vez**: al usar una de esas acciones, la página pide crear las dos cuentas (usuario y contraseña de cada una). Para confirmar que eres tú, pide antes tu contraseña de acceso, y las claves nuevas deben ser distintas de ella y entre sí. No hay claves por defecto.
+- **Primera vez**: al abrir la cuenta por primera vez (justo después de iniciar sesión), la página pide crear las dos cuentas (usuario y contraseña de cada una). Para confirmar que eres tú, pide antes tu contraseña de acceso, y las claves nuevas deben ser distintas de ella y entre sí. No hay claves por defecto.
 - **Si las olvidas**: un administrador del sistema puede restablecerlas desde **👥 Usuarios → 🔐 Claves sesión** y se crean de nuevo.
 - Bloqueo temporal tras 5 intentos fallidos de estas claves.
 - Cada usuario cambia **su contraseña de acceso** con **🔑 Contraseña de acceso** (barra superior); no confundir con **🔑 Cambiar Clave** (claves de la sesión).
@@ -142,7 +143,7 @@ Los navegadores reservan `Ctrl+N`, `Ctrl+L`, etc., así que se usan combinacione
 
 | Atajo | Acción |
 |---|---|
-| `Alt+N` | Nuevo turno |
+| `Enter` o `Alt+N` | Nuevo turno (Enter no actúa mientras escribes en un campo ni con una ventana abierta) |
 | `Alt+S` | Siguiente |
 | `Alt+A` o `Retroceso` | Devolver turno a espera |
 | `Alt+L` | Limpiar espera |
