@@ -155,11 +155,30 @@ async function entrar(u) {
     const ok = await cambiarClave(true);
     if (!ok) return;
   }
+  // Primera vez que se abre la cuenta: hay que crear las claves de administrador y
+  // sub-administrador del turnero antes de empezar a trabajar.
+  if (!MODO_PANTALLA) {
+    try {
+      const est = await api("/api/sesion/claves");
+      if (!est.configuradas) {
+        const ok = await configurarClavesSesion(true);
+        if (!ok) return;
+      }
+    } catch (e) {
+      if (e.status === 401) return;   // la sesión terminó: ya se muestra el login
+    }
+  }
   cargarImpresion();
   iniciarSondeo();
 }
 
 async function arrancar() {
+  // El sitio siempre abre en la pantalla de inicio de sesión. Solo el Modo Pantalla
+  // (abierto desde un turnero con la sesión iniciada) reutiliza la sesión existente.
+  if (!MODO_PANTALLA) {
+    mostrarLogin("");
+    return;
+  }
   try {
     const r = await api("/api/me", { silencioso: true });
     await entrar(r.usuario);
@@ -506,11 +525,14 @@ async function ejecutar(fn) {
    Como en la app original, las acciones delicadas piden usuario y contraseña de
    administrador (o de sub-administrador, en las que lo permiten). Son claves propias de
    cada turnero, distintas de la contraseña de acceso. */
-async function configurarClavesSesion() {
+async function configurarClavesSesion(obligatoria = false) {
   const v = await formulario({
     titulo: "🔐 Configura las claves de tu turnero",
     color: "naranja",
+    bloqueante: obligatoria,
+    cancelar: obligatoria ? "Salir" : "Cancelar",
     descripcion:
+      (obligatoria ? "Es la primera vez que se abre esta cuenta: antes de continuar debes crear las claves de administrador y sub-administrador de tu turnero.\n\n" : "") +
       "Las acciones delicadas (cambiar modos, reiniciar, cerrar jornada) piden la clave del administrador de la sesión o de un sub-administrador.\n\nCrea ahora ambas claves. Deben ser distintas de tu contraseña de acceso.",
     campos: [
       { name: "password_acceso", label: "Tu contraseña de acceso (para confirmar que eres tú):", tipo: "password", autocomplete: "current-password" },
@@ -529,8 +551,12 @@ async function configurarClavesSesion() {
       }
     },
   });
-  if (v) await aviso("Claves guardadas", "✅ Las claves de administrador y sub-administrador de tu turnero quedaron configuradas.", "verde");
-  return !!v;
+  if (!v) {
+    if (obligatoria) await salir();
+    return false;
+  }
+  await aviso("Claves guardadas", "✅ Las claves de administrador y sub-administrador de tu turnero quedaron configuradas.", "verde");
+  return true;
 }
 
 async function pedirCredenciales(motivo, permitirSub) {
@@ -1573,7 +1599,7 @@ function abrirMensajesAdmin() {
   thead.append(trh);
   tabla.append(thead, tbody);
   const ayuda = el("p", "dlg-desc",
-    "Los mensajes aparecen en pantalla cuando el usuario inicia sesión (o al instante si ya está conectado) y se repiten hasta que pulsa «Entendido».");
+    "Los mensajes aparecen en pantalla cuando el usuario inicia sesión (o al instante si ya está conectado) y se repiten hasta que pulsa «Entendido». «Retirar» deja de mostrarlo pero lo conserva en la lista; «Borrar» lo elimina definitivamente.");
   const vacio = el("p", "vacio", "Todavía no has enviado mensajes.");
   const msg = el("div", "dlg-error");
 
@@ -1598,6 +1624,24 @@ function abrirMensajesAdmin() {
         });
         acc.append(b);
       }
+      // Borrar definitivamente (sirve también para los ya mostrados, confirmados o retirados).
+      const bb = el("button", "btn rojo", "❌ Borrar");
+      bb.type = "button";
+      bb.title = "Eliminar el mensaje de forma definitiva";
+      bb.addEventListener("click", async () => {
+        msg.textContent = "";
+        await ejecutar(async () => {
+          const ok = await confirmar({
+            titulo: "Borrar mensaje",
+            color: "rojo",
+            mensaje: `Se borrará definitivamente el mensaje:\n\n«${m.texto.length > 120 ? m.texto.slice(0, 120) + "…" : m.texto}»\n\nDesaparecerá de esta lista y dejará de mostrarse a quienes no lo hayan confirmado. Esta acción no se puede deshacer.\n\n¿Borrarlo?`,
+          });
+          if (!ok) return;
+          await api(`/api/admin/mensajes/${m.id}/borrar`, { method: "DELETE" });
+          await cargar();
+        });
+      });
+      acc.append(bb);
       const td = el("td");
       td.append(acc);
       tr.append(
@@ -1746,13 +1790,23 @@ function init() {
   $("#btn-cerrar-sesion").addEventListener("click", cerrarJornada);
   $("#btn-pantalla").addEventListener("click", () => window.open("/?modo=pantalla", "_blank"));
 
-  // Atajos: Alt+letra (Ctrl+N/L/K... los reservan los navegadores) y Retroceso.
+  // Atajos: Enter (nuevo turno), Alt+letra (Ctrl+N/L/K... los reservan los navegadores) y Retroceso.
   document.addEventListener("keydown", (ev) => {
     if (MODO_PANTALLA || !usuario || $("#app").hidden) return;
     if (document.querySelector("dialog[open]")) return;
 
     const tag = (ev.target.tagName || "").toLowerCase();
     const escribiendo = tag === "input" || tag === "textarea" || tag === "select" || ev.target.isContentEditable;
+
+    const sinModificadores = !ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey;
+
+    // Enter = nuevo turno (Alt+N sigue funcionando). Se ignora si estás escribiendo en
+    // un campo, y la tecla mantenida pulsada no genera turnos en ráfaga.
+    if ((ev.key === "Enter" || ev.key === "NumpadEnter") && !escribiendo && sinModificadores) {
+      ev.preventDefault();   // evita que Enter además "pulse" el botón que tenga el foco
+      if (!ev.repeat) nuevoTurno();
+      return;
+    }
 
     if (ev.key === "Backspace" && !escribiendo && !ev.altKey && !ev.ctrlKey && !ev.metaKey) {
       ev.preventDefault();
